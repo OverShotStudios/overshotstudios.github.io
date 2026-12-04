@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millwright Field Guide</title>
+<meta name="description" content="The field guide to Millwright, the working-machinery add-on for Minecraft Bedrock by Overshot Studios: power, water, gears, belts, machines and moving goods.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference for players, with the pride of a well-made trade manual
+   IDEA a millwright's cyanotype plate: white engineering line work on blueprint blue, water drawn in moving cyan
+   PICTURE each page opens on a working drawing of its subject (the water mill, the shaft line, the power sources)
+   COLOUR blueprint #183f73 everywhere (both themes), plate white #eef4fc, water #8fe6ff, timber #e8b878, redstone #ff6f61 for what matters
+   TYPE Zilla Slab (stamped iron-plate titles) + Atkinson Hyperlegible (readable on a phone)
+   LAYOUT laptop: title band over a full-width plate, then text beside a sticky facts panel; phone: title, plate, text, recipes stacked */
+:root{color-scheme:dark;--bg:#183f73;--deep:#12335f;--panel:#1f4b85;--ink:#eef4fc;--soft:#b9cbe6;--line:rgba(238,244,252,.28);--water:#8fe6ff;--wood:#e8b878;--red:#ff6f61}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--water)}
+img{max-width:100%;display:block;height:auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 22px/1 "Zilla Slab",serif}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;gap:4px 16px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 2px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current]{color:var(--ink);border-color:var(--red)}
+@media(max-width:900px){.nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav a{flex:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#eef4fc" stroke-width="2"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3"/><path d="M16 4v24M4 16h24M7.5 7.5l17 17M24.5 7.5l-17 17"/></g></svg>Millwright</a>
+  <nav class="nav" aria-label="Guide sections">
+    <a href="#getting-started" data-v="getting-started">Getting started</a>
+    <a href="#getting-power" data-v="getting-power">Power</a>
+    <a href="#moving-water" data-v="moving-water">Water</a>
+    <a href="#moving-power" data-v="moving-power">Shafts and belts</a>
+    <a href="#machines" data-v="machines">Machines</a>
+    <a href="#moving-goods" data-v="moving-goods">Goods</a>
+    <a href="#troubleshooting" data-v="troubleshooting">When it won't turn</a>
+  </nav>
+</div></header>
+
+<style>
+.view[hidden]{display:none}
+.hero h1{font-size:clamp(38px,6vw,64px);max-width:15ch}
+.page h1{font-size:clamp(38px,6vw,60px)}
+.lead{max-width:62ch;color:var(--soft);font-size:clamp(17px,1.6vw,19px);margin:14px 0 0}
+.hero .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.stamp{border:2px solid var(--ink);padding:10px 14px;font:600 15px/1.35 "Zilla Slab",serif;text-align:right;white-space:nowrap}
+.stamp b{display:block;font-size:22px}
+@media(max-width:600px){.hero .row{grid-template-columns:1fr}.stamp{text-align:left;justify-self:start}}
+.plate{position:relative;margin:22px 0 0;border:2px solid var(--ink);background:color-mix(in srgb,var(--deep) 80%,transparent);padding:6px}
+.plate>svg{display:block;width:100%;height:auto}
+.plate .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 6px 2px;font-size:14px;color:var(--soft)}
+.dr{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.thin{stroke-width:1.2;opacity:.7}
+.wd{fill:color-mix(in srgb,var(--wood) 22%,transparent);stroke:var(--wood)}
+.wt{fill:color-mix(in srgb,var(--water) 30%,transparent);stroke:var(--water)}
+.flow{fill:none;stroke:var(--water);stroke-width:4;stroke-linecap:round;stroke-dasharray:10 16;animation:run 1.1s linear infinite}
+.pw{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 14;animation:run 1.4s linear infinite}
+@keyframes run{to{stroke-dashoffset:-26}}
+.spin{transform-box:view-box;animation:turn 9s linear infinite}
+.spin.fast{animation-duration:3s}.spin.cw{animation-name:turncw}
+@keyframes turn{to{transform:rotate(-360deg)}}
+@keyframes turncw{to{transform:rotate(360deg)}}
+.lbl{font:600 19px "Zilla Slab",serif;fill:var(--ink);paint-order:stroke;stroke:var(--deep);stroke-width:5px}
+.lbl.hot{fill:var(--red)}
+.legend{display:none;margin:10px 4px 0;padding:0;list-style:none;font-size:14px;color:var(--soft);columns:2;column-gap:18px}
+.legend b{color:var(--ink)}
+@media(max-width:600px){.lbl{display:none}.legend{display:block}}
+.sec h2{font-size:clamp(30px,3.6vw,42px)}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{display:grid;grid-template-rows:auto 1fr auto;gap:8px;border:2px solid var(--ink);background:var(--panel);padding:16px 18px;color:var(--ink);text-decoration:none;min-height:190px}
+.card h3{font-size:25px}
+.card h3::after{content:" \2192";color:var(--red)}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.card .parts{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px}
+.card:hover{background:color-mix(in srgb,var(--panel) 70%,var(--ink) 10%)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:start}
+@media(max-width:900px){.body{grid-template-columns:1fr}}
+.part{border-top:2px solid var(--ink);padding:22px 0 6px;display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:22px}
+.part.wide{grid-template-columns:1fr}
+.part h2{font-size:30px;margin-bottom:8px}
+.part p{margin:0 0 10px}
+.part ul{margin:0 0 10px;padding-left:20px}
+.part .side{display:grid;gap:12px;align-content:start}
+@media(max-width:560px){.part{grid-template-columns:1fr}}
+.need{display:inline-block;border:1px solid var(--red);color:var(--red);font-size:14px;padding:0 8px;margin-left:8px;vertical-align:middle;white-space:nowrap;font-family:"Atkinson Hyperlegible",sans-serif;letter-spacing:0}
+.recipe{border:2px solid var(--ink);background:var(--panel);padding:10px}
+.recipe .t{font-size:14px;color:var(--soft);margin-bottom:8px}
+.cg{display:grid;grid-template-columns:repeat(3,44px);gap:4px}
+.cg i{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:var(--deep);font:700 14px "Zilla Slab",serif;font-style:normal;color:#1b1b1b}
+.out{margin-top:8px;font-size:15px}
+.out b{color:var(--water)}
+.rk{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--soft);line-height:1.5}
+.rk span{display:inline-block;width:11px;height:11px;margin-right:6px;border:1px solid var(--line);vertical-align:-1px}
+aside.facts{position:sticky;top:90px;border:2px solid var(--red);background:var(--deep);padding:18px 20px}
+aside.facts h2{font-size:26px;margin-bottom:10px}
+aside.facts dl{margin:0}
+aside.facts dt{font-weight:700;margin-top:12px}
+aside.facts dd{margin:2px 0 0;color:var(--soft);font-size:16px}
+@media(max-width:900px){aside.facts{position:static}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--water);color:var(--water);font:700 20px "Zilla Slab",serif}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.figs figure,.shot{margin:0;border:2px solid var(--ink);background:#282c34;display:flex;flex-direction:column;justify-content:space-between}
+.figs figcaption,.shot figcaption{background:var(--deep);padding:8px 10px;font-size:14px;color:var(--soft)}
+@media(max-width:700px){.figs{grid-template-columns:1fr}}
+.msg{font-family:ui-monospace,Menlo,monospace;font-size:15px;background:#111;color:#fff;padding:2px 6px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+table.t th{text-align:left;font:700 16px "Zilla Slab",serif;border-bottom:2px solid var(--ink);padding:8px 10px}
+table.t td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.t td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.t td:first-child{font-weight:700}
+h2.mid{font-size:32px;margin-top:30px}
+@media(max-width:600px){table.t{font-size:14px}table.t.stack thead{display:none}table.t.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.t.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}table.t.stack td.n{text-align:start;white-space:normal}table.t.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-weight:400}}
+</style>
+
+<!-- ===================================================================== HOME -->
+<main id="home" class="view">
+<section class="band hero"><div class="wrap">
+  <div class="row">
+    <div>
+      <h1>Millwright field guide</h1>
+      <p class="lead">How to build real working mills in Minecraft Bedrock: catch water or wind, carry the power on shafts, gears and belts, and set it grinding, sawing and crushing.</p>
+    </div>
+    <div class="stamp">Add-on version<b>0.2.12</b>Bedrock 26.50 and newer</div>
+  </div>
+  <figure class="plate" id="runplate">
+    <svg id="run" viewBox="0 130 1200 400" role="img" aria-labelledby="run-t">
+      <title id="run-t">A water mill: water leaves a pond through a sluice gate, runs along flumes on timber posts, drops from a chute onto an overshot wheel and leaves along the tail race; the wheel's axle turns a millstone.</title>
+      <path class="dr thin" d="M0 470H1200"/>
+      <path class="dr thin" d="M0 478H1200" stroke-dasharray="2 10"/>
+      <path class="wt" d="M0 268H178V470H0Z"/>
+      <path class="dr" d="M0 268H178"/>
+      <g class="dr thin"><path d="M20 300h40M80 330h50M30 370h60M110 400h40M40 430h50"/></g>
+      <g class="dr wd"><rect x="172" y="186" width="16" height="94"/><rect x="238" y="186" width="16" height="94"/><rect x="166" y="178" width="94" height="14"/></g>
+      <rect class="dr wd" x="190" y="200" width="46" height="34"/>
+      <path class="dr" d="M213 178v-20M203 158h20"/>
+      <g class="dr wd"><path d="M188 252H700v30H188Z"/><path d="M188 238v14M700 238v14"/></g>
+      <g class="dr wd"><rect x="310" y="282" width="18" height="188"/><rect x="460" y="282" width="18" height="188"/><rect x="610" y="282" width="18" height="188"/>
+        <path d="M319 330l-34 40M319 330l34 40M469 330l-34 40M469 330l34 40M619 330l-34 40M619 330l34 40"/></g>
+      <path class="flow" d="M150 262H690"/>
+      <g class="dr wd"><path d="M700 238h60v44h-60Z"/><path d="M712 282v10h36v-10"/></g>
+      <path class="flow" d="M712 262h18"/>
+      <path class="flow" d="M730 292v12"/>
+      <g class="dr"><circle cx="800" cy="380" r="98"/><circle cx="800" cy="380" r="84"/><circle cx="800" cy="380" r="14"/></g>
+      <g class="spin" style="transform-origin:800px 380px"><g class="dr wheelspokes"></g></g>
+      <path class="flow" d="M728 306A98 98 0 0 0 712 432"/>
+      <g class="dr wd"><path d="M690 482H1010v22H690Z"/></g>
+      <path class="flow" d="M712 438v34M700 493H1000"/>
+      <path class="wt" d="M1010 486h190v18h-190Z"/>
+      <path class="dr" d="M814 380H962" stroke-width="6"/>
+      <path class="pw" d="M818 372H958"/>
+      <g class="dr"><rect x="962" y="340" width="100" height="100" fill="color-mix(in srgb,var(--deep) 70%,transparent)"/>
+        <circle cx="962" cy="380" r="12"/><path d="M962 368v24"/>
+        <rect x="962" y="240" width="100" height="100" fill="color-mix(in srgb,var(--deep) 70%,transparent)"/>
+        <ellipse cx="1012" cy="276" rx="40" ry="10"/><ellipse cx="1012" cy="292" rx="40" ry="10"/><path d="M972 276v16M1052 276v16"/>
+        <path d="M1062 320h28v20"/><rect x="1078" y="400" width="44" height="40" rx="8" class="wd"/></g>
+      <g>
+        <text class="lbl" x="18" y="250">Pond</text>
+        <text class="lbl hot" x="150" y="150">Sluice Gate</text>
+        <text class="lbl" x="370" y="230">Flume</text>
+        <text class="lbl" x="330" y="462">Timber Post</text>
+        <text class="lbl" x="666" y="222">Flume Chute</text>
+        <text class="lbl hot" x="880" y="262">Overshot wheel</text>
+        <text class="lbl" x="840" y="526">Tail race</text>
+        <text class="lbl" x="860" y="362">Axle</text>
+        <text class="lbl" x="976" y="226">Millstone</text>
+      </g>
+    </svg>
+    <ul class="legend"><li><b>Left:</b> pond and Sluice Gate</li><li><b>Across:</b> Flumes on Timber Posts</li><li><b>Middle:</b> Flume Chute over an overshot wheel</li><li><b>Under:</b> the tail race</li><li><b>Right:</b> axle into a Millstone</li></ul>
+    <figcaption class="cap"><span>A complete water mill, drawn from the parts in the add-on. The water moves the way it does in game; red marks power on the shaft.</span><span>Plate 1</span></figcaption>
+  </figure>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Where to start</h2>
+  <div class="grid">
+    <a class="card" href="#getting-started"><h3>Getting started</h3><p>Install it, craft the Handbook and the Wrench, and grind your first flour with a Hand Crank and a Millstone.</p><div class="parts">Handbook, Wrench, Hand Crank, Millstone</div></a>
+    <a class="card" href="#getting-power"><h3>Power</h3><p>Water wheels and windmills: what each needs, how strong it is, and how weather and height change it.</p><div class="parts">Water Wheel, Great Water Wheel, Windmill Sails, Great Windmill</div></a>
+    <a class="card" href="#moving-water"><h3>Moving water</h3><p>You don't have to build beside a river. Carry water from a sluice gate to your wheel, any distance, along flumes.</p><div class="parts">Sluice Gate, Flume, Flume Chute, tail race</div></a>
+    <a class="card" href="#moving-power"><h3>Shafts, gears and belts</h3><p>Carry power along axles, turn corners with a Gearbox, trade speed for strength with Gear Frames or pulleys.</p><div class="parts">Axle, Gearbox, Cogwheel, Gear Frame, Pulleys, Belt, Clutch</div></a>
+    <a class="card" href="#machines"><h3>Machines</h3><p>What each machine needs and what it makes, from the starter Millstone to the Great Sawmill.</p><div class="parts">Millstone, Sawmill, Stamp Mill, Blower, Great machines</div></a>
+    <a class="card" href="#moving-goods"><h3>Moving goods</h3><p>Spouts, screws, belts and elevators carry grain from machine to machine, the way the first automatic mills did.</p><div class="parts">Grain Chute, conveyors, elevator, Sorting Gate, Bulk Crate</div></a>
+  </div>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);margin-top:20px}
+.rules div{padding:18px 20px;border-right:1px solid var(--line)}
+.rules div:last-child{border-right:0}
+.rules b{display:block;font:700 34px/1 "Zilla Slab",serif;color:var(--water);margin-bottom:6px}
+.rules div:last-child b{color:var(--red)}
+@media(max-width:700px){.rules{grid-template-columns:1fr}.rules div{border-right:0;border-bottom:1px solid var(--line)}}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.photo{border:2px solid var(--ink);background:#282c34}
+</style>
+<section class="band sec" style="background:var(--deep)"><div class="wrap split">
+  <div>
+    <h2>Three rules of power</h2>
+    <div class="rules">
+      <div><b>Strength</b>decides whether a machine turns at all. Add a source or gear down.</div>
+      <div><b>Speed</b>decides how fast it works. Gear up or belt up, at the cost of strength.</div>
+      <div><b>48 RPM</b>is the most wooden gear teeth take. Past it they strip: use belts for speed.</div>
+    </div>
+    <p class="note">Hold the Wrench and look at any part to read its speed, the strength on its line and its load.</p>
+  </div>
+  <img class="photo" src="img/mill_scene.webp" alt="In-game render: a water wheel in a stream drives a millstone beside a sack of flour" width="900" height="701" loading="lazy">
+</div></section>
+</main>
+
+<!-- ========================================================== GETTING STARTED -->
+<main id="getting-started" class="view page" hidden>
+<section class="band"><div class="wrap">
+  <h1>Getting started</h1>
+  <p class="lead">Install the add-on, read the Handbook, and grind your first flour by hand. Ten minutes from a new world to a working mill.</p>
+  <figure class="plate">
+    <svg viewBox="0 40 1200 290" role="img" aria-label="A Hand Crank turns an axle that drives the bottom block of a Millstone; flour falls from its spout into a chest">
+      <path class="dr thin" d="M0 300H1200"/>
+      <g class="dr wd"><rect x="150" y="210" width="90" height="90"/></g>
+      <g class="spin cw fast" style="transform-origin:195px 255px"><path class="dr" d="M195 255V185h50" stroke="var(--red)"/><circle class="dr" cx="245" cy="185" r="7"/></g>
+      <path class="dr" d="M240 255H560" stroke-width="7"/>
+      <path class="pw" d="M246 246H556"/>
+      <g class="dr"><rect x="560" y="200" width="110" height="100" fill="color-mix(in srgb,var(--deep) 70%,transparent)"/><circle cx="560" cy="250" r="13"/>
+        <rect x="560" y="90" width="110" height="110" fill="color-mix(in srgb,var(--deep) 70%,transparent)"/>
+        <ellipse cx="615" cy="128" rx="44" ry="11"/><ellipse cx="615" cy="146" rx="44" ry="11"/><path d="M571 128v18M659 128v18"/>
+        <path d="M670 180h40v40"/><rect x="690" y="240" width="60" height="60" class="wd"/></g>
+      <path class="flow" d="M710 196v38" style="stroke:#fff"/>
+      <g class="dr wd"><rect x="900" y="150" width="150" height="150"/><path d="M900 150l40-40h150l-40 40M1090 110v150l-40 40"/></g>
+      <text class="lbl hot" x="120" y="176">Hand Crank</text>
+      <text class="lbl" x="360" y="236">Axle</text>
+      <text class="lbl" x="560" y="76">Millstone</text>
+      <text class="lbl" x="760" y="290">Chest</text>
+      <text class="lbl" x="900" y="96">Crafting Table</text>
+    </svg>
+    <ul class="legend"><li><b>Left:</b> a Hand Crank on its block</li><li><b>Middle:</b> an Axle into the Millstone's bottom</li><li><b>Right:</b> flour drops into a chest</li></ul>
+    <figcaption class="cap"><span>The smallest mill: a Hand Crank, an Axle and a Millstone.</span><span>Plate 2</span></figcaption>
+  </figure>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap body">
+  <div>
+    <div class="part wide"><div><h2>Install</h2>
+      <ol class="steps">
+        <li><span>Download the newest <strong>Millwright .mcaddon</strong> from CurseForge or MCPEDL and open it. Minecraft imports two packs: <em>Millwright</em> (behaviour) and <em>Millwright Resources</em>.</span></li>
+        <li><span>In your world's settings, turn on Millwright under <strong>Behavior Packs</strong>. The resource pack comes with it. No experimental toggles are needed.</span></li>
+        <li><span>When you update, import the new file, then make sure only the newest Millwright is active in the world. Worlds carry over: nothing is ever renamed or removed.</span></li>
+      </ol></div></div>
+    <div class="part"><div><h2>The Millwright's Handbook</h2>
+      <p>The in-game guide, and the place for settings. It walks you from a crank and a millstone to a water-powered mill, and its Settings page switches machine sounds, the warning smoke and pouring on or off for the whole world.</p></div>
+      <div class="side"><div class="recipe" data-id="handbook"></div></div></div>
+    <div class="part"><div><h2>The Millwright's Wrench</h2>
+      <p>Your most useful tool. Hold it and look at any part to read it: speed, the strength on its line and the load on it, coloured green, yellow or red as the load nears the strength.</p>
+      <ul><li><strong>Click</strong> a shaft, cogwheel, pulley or fitting to turn it to lie the next way round, or a machine to turn its front a quarter turn.</li>
+      <li><strong>Click a belted pulley</strong> to cross the belt (click again to open it).</li>
+      <li><strong>Sneak and click</strong> any part to take it down in one piece. It hands back whatever it was holding.</li></ul></div>
+      <div class="side"><div class="recipe" data-id="wrench"></div></div></div>
+    <div class="part"><div><h2>Your first mill</h2>
+      <ol class="steps">
+        <li><span>Place a <strong>Millstone</strong>. It is two blocks tall: the stones on top, the power into the bottom block from any side except its front.</span></li>
+        <li><span>Run an <strong>Axle</strong> from the side of the bottom block and put a <strong>Hand Crank</strong> on its far end.</span></li>
+        <li><span>Click the Millstone with wheat in your hand, or put a chest on top, and set a chest under its spout.</span></li>
+        <li><span>Click the crank. It turns the shaft for a few seconds; keep clicking and flour drops into the chest.</span></li>
+      </ol></div>
+      <div class="side"><div class="recipe" data-id="hand_crank"></div><div class="recipe" data-id="axle"></div></div></div>
+    <div class="part"><div><h2>What next</h2>
+      <p>A crank is weak and needs you. Swap it for a <a href="#getting-power">Water Wheel or Windmill</a>, carry water to it with <a href="#moving-water">flumes</a> if your river is in the wrong place, and add more machines along the shaft with <a href="#moving-power">gears and belts</a>.</p></div>
+      <div class="side"><div class="recipe" data-id="millstone"></div></div></div>
+  </div>
+  <aside class="facts"><h2>Good to know</h2><dl>
+    <dt>Works with Actions &amp; Stuff</dt><dd>Every held part is 3D and sits right in the hand, with or without it.</dd>
+    <dt>Texture packs</dt><dd>Millwright borrows the game's own textures, so most packs repaint it.</dd>
+    <dt>Multiplayer and Realms</dt><dd>Tested with two players in one world.</dd>
+    <dt>Bedrock only</dt><dd>Needs Bedrock 26.50 or newer. There is no Java version.</dd>
+    <dt>Settings</dt><dd>Handbook, Settings: sounds, volume, warning smoke and pouring. The world's operators set them for everyone.</dd>
+  </dl></aside>
+</div></section>
+</main>
+
+<!-- ============================================================ GETTING POWER -->
+<main id="getting-power" class="view page" hidden>
+<section class="band"><div class="wrap">
+  <h1>Power</h1>
+  <p class="lead">Every mill starts with something that turns. Each source gives a <strong>speed</strong> (RPM) and a <strong>strength</strong>; the table below shows how much.</p>
+  <figure class="plate">
+    <svg viewBox="0 0 1200 360" role="img" aria-label="Three power sources: a hand crank, a water wheel turning in a stream and windmill sails turning in the wind, each driving a shaft">
+      <path class="dr thin" d="M0 320H1200"/>
+      <g class="dr wd"><rect x="90" y="230" width="90" height="90"/></g>
+      <g class="spin cw fast" style="transform-origin:135px 275px"><path class="dr" d="M135 275V205h48" stroke="var(--red)"/></g>
+      <path class="dr" d="M180 275H300" stroke-width="6"/><path class="pw" d="M186 266H296"/>
+      <path class="wt" d="M380 280H700v40H380Z"/><path class="flow" d="M390 296H690"/>
+      <g class="dr"><circle cx="540" cy="220" r="92"/><circle cx="540" cy="220" r="14"/></g>
+      <g class="spin cw" style="transform-origin:540px 220px"><g class="dr smallspokes"></g></g>
+      <path class="dr" d="M554 220H690" stroke-width="6"/><path class="pw" d="M560 211H686"/>
+      <g class="dr wd"><path d="M880 320l20-150h60l20 150Z"/></g>
+      <g class="spin" style="transform-origin:930px 150px"><g class="dr sails"></g></g>
+      <circle class="dr" cx="930" cy="150" r="10"/>
+      <path class="dr" d="M940 150H1120" stroke-width="6"/><path class="pw" d="M946 141H1116"/>
+      <text class="lbl hot" x="70" y="190">Hand Crank</text>
+      <text class="lbl hot" x="460" y="110">Water Wheel</text>
+      <text class="lbl hot" x="1010" y="56">Windmill Sails</text>
+      <text class="lbl" x="400" y="348">water moving past its lower half</text>
+    </svg>
+    <ul class="legend"><li><b>Left:</b> Hand Crank</li><li><b>Middle:</b> Water Wheel in a stream</li><li><b>Right:</b> Windmill Sails</li></ul>
+    <figcaption class="cap"><span>The three kinds of power, each turning a shaft. The stream pushes the bottom of the wheel, so it turns the other way to an overshot wheel.</span><span>Plate 3</span></figcaption>
+  </figure>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap body">
+  <div>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Source</th><th>Speed (RPM)</th><th>Strength</th><th>Needs</th></tr></thead><tbody id="srcs"></tbody></table></div>
+    <p class="note">Strength adds up: two wheels on one line give the strength of both. Speeds on one line must agree, so gear them to match.</p>
+    <div class="part"><div><h2>Water Wheel</h2>
+      <p>Needs a clear 3x3 space with water moving past its lower half. More moving water gives more speed and strength, up to 16 RPM and 16 strength in the fullest stream.</p>
+      <p>Fed from above by a <a href="#moving-water">Flume Chute</a> it becomes an <strong>overshot</strong> wheel: full speed and half as strong again, 24 strength.</p></div>
+      <div class="side"><div class="recipe" data-id="water_wheel"></div></div></div>
+    <div class="part"><div><h2>Great Water Wheel</h2>
+      <p>5x5, slow and very strong: up to 54 strength in a full stream and 81 overshot, but only 8 RPM. Gear it up or belt it up for speed.</p></div>
+      <div class="side"><div class="recipe" data-id="great_water_wheel"></div></div></div>
+    <div class="part"><div><h2>Windmill Sails</h2>
+      <p>Need a clear circle 3 blocks out all round. Higher is stronger: 8 strength at sea level, 2 more for every 4 blocks up, to 24. Rain makes them half as strong again and faster; a thunderstorm doubles them.</p>
+      <p>Windmills side by side need 7 blocks shaft to shaft, or 2 blocks front to back, or their sails cross.</p></div>
+      <div class="side"><div class="recipe" data-id="windmill"></div></div></div>
+    <div class="part"><div><h2>Great Windmill</h2>
+      <p>The cap of a tower mill. Set it on top of a tower at least 6 blocks high: its five-block sails turn in the block in front of the cap and need that circle clear. Its power goes straight down an upright shaft through the tower, or out of the back.</p>
+      <p>Slower than Windmill Sails but six times as strong: 48 at sea level, up to 144, and more in storms.</p></div>
+      <div class="side"><div class="recipe" data-id="great_windmill"></div></div></div>
+    <div class="figs">
+      <figure><img src="img/great_windmill.webp" alt="In-game render: two tower mills with their caps, and the cap block on its own" width="900" height="490" loading="lazy"><figcaption>The Great Windmill on its tower, and the cap block.</figcaption></figure>
+      <figure><img src="img/great_wheel.webp" alt="In-game render of the 5x5 Great Water Wheel" width="900" height="418" loading="lazy"><figcaption>The Great Water Wheel, 5x5.</figcaption></figure>
+    </div>
+  </div>
+  <aside class="facts"><h2>Good to know</h2><dl>
+    <dt>Hand Crank</dt><dd>Click it to turn its shaft for a few seconds: 16 RPM, 4 strength. Enough for a Millstone, and needs nothing.</dd>
+    <dt>Keep the space clear</dt><dd>A wheel or sail with a block in its way stops. The Wrench readout says so.</dd>
+    <dt>Not in the Nether or End</dt><dd>Windmills there get only their base strength.</dd>
+    <dt>Combine them</dt><dd>A windmill and a wheel on one line, or across a belt, add their strength.</dd>
+  </dl></aside>
+</div></section>
+</main>
+
+<!-- ============================================================= MOVING WATER -->
+<main id="moving-water" class="view page" hidden>
+<section class="band"><div class="wrap">
+  <h1>Moving water</h1>
+  <p class="lead">You don't have to build your mill beside a river. Take water from any pond or stream with a Sluice Gate, carry it along Flumes as far as you like, and drop it onto your wheel from above.</p>
+  <figure class="plate" id="waterplate"></figure>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap body">
+  <div>
+    <div class="part"><div><h2>Sluice Gate</h2>
+        <p>Where the run begins. Set it at the water's edge and click it to open. Water then fills the first flume joined to it.</p>
+        <ul><li>Click again, or put redstone power beside it, to shut it. Shutting the gate stops everything it feeds, so one lever can stop a whole mill.</li>
+        <li>If it says <span class="msg">open, but there is no water beside it</span>, move it so it touches the water.</li></ul></div>
+      <div class="side"><div class="recipe" data-id="sluice_gate"></div></div></div>
+    <div class="part"><div><h2>Flume</h2>
+        <p>A wooden trough. Join flumes to the gate and to each other <strong>on the level</strong> and the water runs any distance. The water inside is part of the flume, not real water, so a leak can never flood your build.</p>
+        <ul><li>Stand flumes on Timber Posts to carry the run over a valley or above your machines.</li>
+        <li>The water is drawn sliding the way the run goes, so you can see at a glance which way it flows.</li></ul></div>
+      <div class="side"><div class="recipe" data-id="flume"></div><div class="recipe" data-id="timber_post"></div></div></div>
+    <div class="part"><div><h2>Flume Chute</h2>
+        <p>Ends a run and drops the water. What happens next depends on what is under it:</p>
+        <ul><li><strong>A water wheel, right below:</strong> the water drives it from the top. An overshot wheel is half as strong again as one in the fullest stream.</li>
+        <li><strong>Another flume lower down:</strong> the water carries on, so a run can step down a hill.</li>
+        <li><strong>Nothing:</strong> it pours real water, for a fountain, a moat or a farm.</li></ul></div>
+      <div class="side"><div class="recipe" data-id="chute"></div></div></div>
+    <div class="part"><div><h2>Tail race</h2>
+        <p>Water that has turned a wheel runs down its side. Put a flume under the edge of the wheel where the water comes down and it catches it and carries it on, whichever way you lay it, to the next wheel. A row of wheels can share one stream this way.</p></div>
+      <div class="side"><div class="recipe" data-id="water_wheel"></div></div></div>
+    <h2 class="mid">Your first water run</h2>
+    <ol class="steps">
+      <li><span>Pick a pond or stream and place a <strong>Sluice Gate</strong> on its edge.</span></li>
+      <li><span>Lay <strong>Flumes</strong> from the gate toward where the wheel will go, all at the same height. Use Timber Posts underneath where the ground drops away.</span></li>
+      <li><span>Make the last piece of the run a <strong>Flume Chute</strong>.</span></li>
+      <li><span>Place a <strong>Water Wheel</strong> so its top sits right under the chute, with a clear 3x3 space for it to turn.</span></li>
+      <li><span>Run an <strong>Axle</strong> from the wheel to the bottom block of a <strong>Millstone</strong> (any side but its front).</span></li>
+      <li><span>Click the gate open. The flumes fill, the wheel turns, and the Millstone starts grinding.</span></li>
+    </ol>
+    <div class="figs">
+      <figure><img src="img/water_parts.webp" alt="In-game render: a flume on a timber post dropping water through a chute onto a wheel, with a sluice gate, a flume and a chute shown separately" width="1400" height="632" loading="lazy"><figcaption>The parts in game: a run on posts feeding a wheel, then the Sluice Gate, a Flume and a Flume Chute.</figcaption></figure>
+      <figure><img src="img/wheel_stream.webp" alt="In-game render: water running down the side of three overshot wheels into tail races" width="1300" height="663" loading="lazy"><figcaption>Water from the chute runs down the wheel's side and into a tail race.</figcaption></figure>
+    </div>
+  </div>
+  <aside class="facts"><h2>Good to know</h2><dl>
+    <dt>Overshot is stronger</dt><dd>Water from above drives a wheel 1.5 times as hard as the fullest stream.</dd>
+    <dt>Keep it level</dt><dd>Flumes only join side by side at one height. To go down, end with a chute over a lower flume.</dd>
+    <dt>One gate, one switch</dt><dd>Redstone beside the gate shuts the whole run and every wheel it feeds.</dd>
+    <dt>No floods</dt><dd>Flume water isn't real water. Only a chute with nothing under it pours real water.</dd>
+    <dt>Taking it down</dt><dd>Sneak and click any part with the Wrench to take it down in one piece.</dd>
+  </dl></aside>
+</div></section>
+</main>
+
+<!-- ============================================================= MOVING POWER -->
+<main id="moving-power" class="view page" hidden>
+<section class="band"><div class="wrap">
+  <h1>Shafts, gears and belts</h1>
+  <p class="lead">Carry the power from the wheel to the machines. Axles run straight, a Gearbox turns corners, Gear Frames and pulleys trade speed for strength, and belts reach across the yard.</p>
+  <figure class="plate">
+    <svg viewBox="0 10 1200 350" role="img" aria-label="A shaft runs into a gearbox that turns the power upward, then through a gear frame, then a belt runs from a large pulley to a small one on another shaft">
+      <path class="dr" d="M20 260H190" stroke-width="7"/><path class="pw" d="M26 250H186"/>
+      <g class="dr"><rect x="190" y="210" width="100" height="100" fill="color-mix(in srgb,var(--deep) 70%,transparent)"/><path d="M190 210l14 14M290 210l-14 14M190 310l14-14M290 310l-14-14"/><circle cx="240" cy="260" r="24"/></g>
+      <path class="dr" d="M240 210V90" stroke-width="7"/><path class="pw" d="M250 206V94"/>
+      <path class="dr" d="M240 90H420" stroke-width="7"/><path class="pw" d="M246 81H416"/>
+      <g class="dr wd"><rect x="420" y="40" width="130" height="110"/></g>
+      <g class="spin" style="transform-origin:470px 95px"><g class="dr gearL"></g></g>
+      <g class="spin cw fast" style="transform-origin:518px 95px"><g class="dr gearS"></g></g>
+      <path class="dr" d="M550 95H700" stroke-width="7"/><path class="pw" d="M556 86H696"/>
+      <g class="dr"><circle cx="720" cy="95" r="40"/><circle cx="1040" cy="245" r="20"/></g>
+      <path class="dr" d="M710 56L1036 226M732 134L1048 264" stroke="var(--wood)" stroke-width="5"/>
+      <path class="pw" d="M716 60L1030 224"/>
+      <path class="dr" d="M1060 245H1190" stroke-width="7"/><path class="pw" d="M1066 236H1186"/>
+      <text class="lbl" x="20" y="240">Axle</text>
+      <text class="lbl hot" x="170" y="345">Gearbox: any direction</text>
+      <text class="lbl hot" x="380" y="180">Gear Frame: large drives small</text>
+      <text class="lbl" x="690" y="35">Large Pulley</text>
+      <text class="lbl hot" x="850" y="190">Belt</text>
+      <text class="lbl" x="900" y="300">Small Pulley: twice the speed</text>
+    </svg>
+    <ul class="legend"><li><b>Left:</b> Axle into a Gearbox, turned upward</li><li><b>Top:</b> a Gear Frame, large gear driving small</li><li><b>Right:</b> a Belt from a large to a small Pulley</li></ul>
+    <figcaption class="cap"><span>A shaft line: a corner, a speed-up and a belt across the yard.</span><span>Plate 4</span></figcaption>
+  </figure>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap body">
+  <div>
+    <div class="part"><div><h2>Axle</h2><p>Carries power in a straight line. Everything on one line turns together at one speed, and its strength is shared by every machine on it.</p></div>
+      <div class="side"><div class="recipe" data-id="axle"></div></div></div>
+    <div class="part"><div><h2>Gearbox</h2><p>Turns power any direction: up, down or sideways. It connects on all six faces, so it is also how a shaft branches.</p></div>
+      <div class="side"><div class="recipe" data-id="gearbox"></div></div></div>
+    <div class="part"><div><h2>Cogwheel</h2><p>Cogwheels mesh side by side on parallel shafts and turn opposite ways. They do not turn a corner: use a Gearbox for that.</p></div>
+      <div class="side"><div class="recipe" data-id="cogwheel"></div></div></div>
+    <div class="part"><div><h2>Gear Frame</h2>
+      <p>Put a gear in each side. Large driving small is faster; small driving large is stronger. Frames in a row multiply.</p>
+      <div class="scroll"><table class="t"><thead><tr><th>Driving gear</th><th>Driven gear</th><th>Speed</th><th>Strength</th></tr></thead><tbody id="ratios"></tbody></table></div>
+      <p class="note">Gears have 8, 16 and 24 teeth. <strong style="color:var(--red)">Wooden teeth strip above 48 RPM</strong> and both gears are lost; a smoking, grinding frame is a few seconds from it. For more speed, use belts.</p></div>
+      <div class="side"><div class="recipe" data-id="gear_frame"></div><div class="recipe" data-id="gear_small"></div></div></div>
+    <div class="part"><div><h2>Pulleys and belts</h2>
+      <p>Put a Pulley on a shaft, another on a parallel shaft, click one with a Belt and then the other. They can be straight across or at any angle, 2 to 10 blocks apart, with nothing in the way.</p>
+      <ul><li><strong>Same size:</strong> same speed. <strong>Large to small:</strong> twice the speed, half the strength. <strong>Small to large:</strong> half the speed, twice the strength.</li>
+      <li>Belts have no speed limit. Sneak-click a belted pulley with an empty hand to take the belt off.</li>
+      <li><strong>Crossed belt:</strong> click a belted pulley with the Wrench to cross the belt in a figure eight; the other pulley turns the opposite way.</li>
+      <li><strong>Slipping:</strong> ask a belt to drive more than the power can turn and it slips and smokes. The short side runs slower, or stands if the belt can hardly grip. A second wheel or windmill across a belt always helps.</li></ul></div>
+      <div class="side"><div class="recipe" data-id="pulley"></div><div class="recipe" data-id="pulley_small"></div><div class="recipe" data-id="belt"></div></div></div>
+    <div class="part"><div><h2>Fittings</h2>
+      <ul><li><strong>Shaft Bearing:</strong> carries a shaft through a wall.</li>
+      <li><strong>Clutch:</strong> stops the line beyond it, by hand or with redstone beside it. Released, each half keeps turning with what drives its own side.</li>
+      <li><strong>Reversing Gear:</strong> flips the direction. Stamp Mills, elevators and Blowers only work one way round, and this puts them right.</li>
+      <li><strong>Shaft Gauge:</strong> shows speed at a glance; click it to show strength.</li>
+      <li><strong>Fast and Loose Pulley:</strong> two pulleys on one shaft. Click it, or use redstone, to shift the belt to the loose one and stop a machine without stopping the main line.</li></ul></div>
+      <div class="side"><div class="recipe" data-id="clutch"></div><div class="recipe" data-id="reversing_gear"></div></div></div>
+    <div class="figs">
+      <figure><img src="img/pulley_and_belt.webp" alt="In-game render: belted pulleys running straight and at an angle" width="900" height="524" loading="lazy"><figcaption>Belts run straight across or at any angle.</figcaption></figure>
+      <figure><img src="img/crossed_belts.webp" alt="In-game render: open and crossed belts on pulleys" width="900" height="390" loading="lazy"><figcaption>Open and crossed belts. A crossed belt turns the far pulley backwards.</figcaption></figure>
+    </div>
+  </div>
+  <aside class="facts"><h2>Good to know</h2><dl>
+    <dt>Speed or strength</dt><dd>Gearing swaps one for the other. Slower is stronger; faster is weaker.</dd>
+    <dt>One line, one speed</dt><dd>Two paths reaching one shaft at different speeds fight. The readout says "ratios fighting".</dd>
+    <dt>Loops lock</dt><dd>Two gears turning against each other lock the line. Look for a loop.</dd>
+    <dt>Belts for speed</dt><dd>Past 48 RPM, use pulleys: belts have no limit.</dd>
+  </dl></aside>
+</div></section>
+</main>
+
+<!-- ================================================================= MACHINES -->
+<main id="machines" class="view page" hidden>
+<section class="band"><div class="wrap">
+  <h1>Machines</h1>
+  <p class="lead">Every machine needs enough strength to turn at all and works faster at higher speed. Feed it by clicking with the goods, or with a chest or chute on top, and catch the output in a chest under its spout.</p>
+  <div class="scroll"><table class="t stack" style="margin-top:22px"><thead><tr><th>Machine</th><th>Strength</th><th>Size</th><th>Power goes in</th><th>Makes</th></tr></thead><tbody id="mach"></tbody></table></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap body">
+  <div>
+    <div class="part"><div><h2>Millstone <span class="need">needs 4</span></h2>
+      <p>Grinds wheat to flour, stone down to cobblestone, gravel and sand, bone and bone blocks to bone meal, every flower to dye (more than crafting gives), sandstone to sand, clay and snow to balls, wool to string, glowstone and quartz blocks back to dust and quartz, and blaze rods to powder.</p></div>
+      <div class="side"><div class="recipe" data-id="millstone"></div></div></div>
+    <div class="part"><div><h2>Sawmill <span class="need">needs 6</span></h2><p>Logs to 6 planks, planks to 3 sticks, bamboo to sticks.</p></div>
+      <div class="side"><div class="recipe" data-id="sawmill"></div></div></div>
+    <div class="part"><div><h2>Stamp Mill <span class="need">needs 6</span></h2>
+      <p>Three iron-shod stamps lifted by cams and dropped on the ore. Raw iron, copper and gold come out as crushed ore, half as much again on average, and crushed ore smelts to an ingot apiece. Ore blocks give two (copper four) and raw-metal blocks thirteen and a half. It also breaks cobblestone to gravel and gravel to sand.</p>
+      <p>The cams only lift one way round. Turned the other way they jam the whole line and the readout says so: put a Reversing Gear in the line.</p></div>
+      <div class="side"><div class="recipe" data-id="stamp_mill"></div></div></div>
+    <div class="part"><div><h2>Blower <span class="need">needs 3</span></h2>
+      <p>A mill's fan. Set it facing the way it should blow and drive the shaft across its sides. The air runs 2 blocks, plus one for every 4 RPM, up to 10. What it passed through decides what it does to goods lying in its path:</p>
+      <ul><li><strong>Water</strong> (a water block, a wet flume or a cauldron of water) <strong>washes</strong>: crushed ore to nuggets (ten each), gravel to flint, dirt to mud, concrete powder to concrete, dyed wool back to white.</li>
+      <li><strong>A lit campfire or fire smokes:</strong> cooks raw meat and fish, bakes potatoes, dries kelp.</li>
+      <li><strong>Lava</strong> makes a hot blast that <strong>smelts</strong> what a furnace would, food aside: ore to ingots, sand to glass, cobblestone to stone, logs to charcoal.</li></ul>
+      <p>It blows hard only one way round; backwards it only puffs. The Wrench readout says which, and how far it reaches.</p></div>
+      <div class="side"><div class="recipe" data-id="blower"></div></div></div>
+    <div class="part"><div><h2>Great Millstone <span class="need">needs 16</span></h2>
+      <p>A 3x3 space two blocks tall, doing four times as much a turn. Power comes down from above, as in a windmill, or up from below. One water wheel is not enough: use two, a Great Water Wheel, or gearing.</p></div>
+      <div class="side"><div class="recipe" data-id="great_millstone"></div></div></div>
+    <div class="part"><div><h2>Great Sawmill <span class="need">needs 20</span></h2>
+      <p>A circular saw on an arbor with a log carriage on rails: 3 long, 2 deep, 2 tall, four times as much a turn. Place the middle of the log track. Power comes in at the blade's side, by shaft or by a pulley and belt.</p></div>
+      <div class="side"><div class="recipe" data-id="great_sawmill"></div></div></div>
+    <div class="figs">
+      <figure><img src="img/sawmill.webp" alt="In-game render: the starter sawmill at work" width="900" height="480" loading="lazy"><figcaption>The Sawmill.</figcaption></figure>
+      <figure><img src="img/great_millstone_and_windmill.webp" alt="In-game render: the Great Millstone and windmill sails" width="900" height="812" loading="lazy"><figcaption>The Great Millstone, made to be driven from a windmill above.</figcaption></figure>
+      <figure><img src="img/great_sawmill.webp" alt="In-game render: the Great Sawmill with its log carriage" width="900" height="277" loading="lazy"><figcaption>The Great Sawmill and its carriage.</figcaption></figure>
+      <figure><img src="img/stamp_mill.webp" alt="In-game render: stamp mills" width="900" height="193" loading="lazy"><figcaption>Stamp Mills, cams lifting the stamps.</figcaption></figure>
+    </div>
+  </div>
+  <aside class="facts"><h2>Good to know</h2><dl>
+    <dt>Two blocks tall</dt><dd>Starter machines do the work on top and take power into the bottom from any side but the front.</dd>
+    <dt>Turning the front</dt><dd>Click a machine with the Wrench to turn its front a quarter turn.</dd>
+    <dt>Faster is quicker</dt><dd>Work rate follows speed. Strength only decides whether it turns.</dd>
+    <dt>Feeding</dt><dd>Click with the goods, or put a hopper, chest or chute on top. A chest under the spout catches the output.</dd>
+  </dl></aside>
+</div></section>
+</main>
+
+<!-- ============================================================ MOVING GOODS -->
+<main id="moving-goods" class="view page" hidden>
+<section class="band"><div class="wrap">
+  <h1>Moving goods</h1>
+  <p class="lead">Goods move from machine to machine the way Oliver Evans's automatic mill moved grain in the 1780s: down spouts, along screws and belts, up elevators, all driven by the wheel. You see the goods on the move.</p>
+  <div class="figs" style="margin-top:22px">
+    <figure><img src="img/screw_and_chute.webp" alt="In-game render: a grain chute column feeding a screw conveyor" width="900" height="348" loading="lazy"><figcaption>Grain Chutes and a Screw Conveyor.</figcaption></figure>
+    <figure><img src="img/belt_conveyor.webp" alt="In-game render: a belt conveyor on its timber frame" width="900" height="536" loading="lazy"><figcaption>The Belt Conveyor.</figcaption></figure>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap body">
+  <div>
+    <div class="part"><div><h2>Grain Chute</h2><p>A wooden spout. Stack them in a column: anything dropped in the top falls to the foot, into a chest, a machine, a Screw Conveyor or out onto the ground. Put one under a chest and it draws from the chest; put one at a machine's spout and the meal goes down it.</p></div>
+      <div class="side"><div class="recipe" data-id="grain_chute"></div></div></div>
+    <div class="part"><div><h2>Screw Conveyor <span class="need">1 per section</span></h2>
+      <p>A trough with an auger, laid level along the way you face. Turn it with a shaft at either end. Goods travel one block per turn, the way the flights move: turn it faster to carry faster, the other way to carry back. Line them up end to end for any length.</p>
+      <p>You see the goods heaped in the trough: white for flour and meal, straw for grain, wood for timber, grey for stone and ore.</p></div>
+      <div class="side"><div class="recipe" data-id="screw_conveyor"></div></div></div>
+    <div class="part"><div><h2>Belt Conveyor <span class="need">1 per section</span></h2>
+      <p>A leather belt over a roller on a timber frame. Lay sections end to end and they make one belt; drive it with a shaft into the side of any section, on the roller's line. It runs a block and a half per turn, faster than a screw, and takes up goods dropped onto it. At the head end it throws them into whatever stands there, or pours them into a Bulk Crate below. It carries goods, not people or animals.</p></div>
+      <div class="side"><div class="recipe" data-id="belt_conveyor"></div></div></div>
+    <div class="part"><div><h2>Grain elevator <span class="need">2 + ½ per leg</span></h2>
+      <p>Lifts goods. An Elevator Boot at the foot, Elevator Legs stacked on it straight up or leaning one block over for each block up, and an Elevator Head on top with its spout facing you. Drive the head's shaft from either side. Feed the boot from a chest beside it, a machine's spout, or a Screw Conveyor pointing into it.</p>
+      <p>The buckets come up the back of the leg: if the readout says it is turning backwards, add a Reversing Gear.</p></div>
+      <div class="side"><div class="recipe" data-id="elevator_head"></div><div class="recipe" data-id="elevator_leg"></div><div class="recipe" data-id="elevator_boot"></div></div></div>
+    <div class="part"><div><h2>Sorting Gate</h2>
+      <p>A box in the spouting with a spout out of its front and a sample tray. Click it holding some goods to make them its sample: goods like the sample leave by the front, everything else goes straight down. Stack gates to sort several kinds.</p></div>
+      <div class="side"><div class="recipe" data-id="sorting_gate"></div></div></div>
+    <div class="part"><div><h2>Bulk Crate</h2>
+      <p>A granary bin for one kind of bulk goods, 2048 to each crate. Set crates side by side or stack them and they join into one bin; the barred slot shows how full it is. Spouts above pour into it as a stream you can watch. The Wrench opens the slide gate at the foot of a bottom crate to let the goods out.</p></div>
+      <div class="side"><div class="recipe" data-id="bulk_crate"></div></div></div>
+    <div class="figs">
+      <figure><img src="img/grain_elevator.webp" alt="In-game render: grain elevator boot, legs and head" width="900" height="356" loading="lazy"><figcaption>The grain elevator: boot, legs and head.</figcaption></figure>
+      <figure><img src="img/sorting_gate.webp" alt="In-game render: sorting gates in a chute column" width="900" height="409" loading="lazy"><figcaption>Sorting Gates in the spouting.</figcaption></figure>
+    </div>
+  </div>
+  <aside class="facts"><h2>Good to know</h2><dl>
+    <dt>Stackable goods only</dt><dd>Tools and other one-off items are never moved, so their data is never lost.</dd>
+    <dt>Bulk goods</dt><dd>Crates take grain and seed, root crops, flour and meal, crushed and raw ore, coal, sand, gravel and dusts.</dd>
+    <dt>Which way?</dt><dd>Hold the Wrench and look at a conveyor or boot to see which way it carries and where to.</dd>
+    <dt>Pouring</dt><dd>Turn pouring off in Settings to have spouts drop goods as items instead.</dd>
+  </dl></aside>
+</div></section>
+</main>
+
+<!-- ========================================================== TROUBLESHOOTING -->
+<main id="troubleshooting" class="view page" hidden>
+<section class="band"><div class="wrap">
+  <h1>When it won't turn</h1>
+  <p class="lead">Hold the Wrench and look at the part, or sneak-click it, to read what is wrong. Find the message below.</p>
+  <div class="scroll"><table class="t stack" style="margin-top:22px"><thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead><tbody id="trouble"></tbody></table></div>
+  <div class="split" style="margin-top:32px">
+    <div><h2 class="mid" style="margin-top:0">Reading a line</h2>
+      <p>The Wrench readout shows speed, the strength on the line and the load on the part, green, yellow or red as the load nears the strength. It also counts the sources: "strength 16 from 2 sources" means both wheels are helping.</p>
+      <p>A Shaft Gauge on the line shows its speed at a glance, and clicking it shows strength.</p>
+      <p>Still stuck? Ask in the <a href="https://www.curseforge.com/minecraft-bedrock/addons/millwright/comments">comments on CurseForge</a> with your Minecraft version, device, the Millwright version (in the pack name) and whether Actions &amp; Stuff is on.</p></div>
+    <figure class="shot"><img src="img/shaft_fittings.webp" alt="In-game render: shaft fittings including bearing, clutch, reversing gear and gauge" width="900" height="144" loading="lazy"><figcaption>Shaft fittings: bearing, clutch, reversing gear and gauge.</figcaption></figure>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{border-top:2px solid var(--ink);background:var(--deep)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .who{display:flex;gap:12px;align-items:center}
+footer img{width:48px;height:48px;border:1px solid var(--line)}
+footer p{margin:0;font-size:15px;color:var(--soft)}
+footer .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+</style>
+<footer class="band"><div class="wrap">
+  <div class="who"><img src="img/studio.png" alt="Overshot Studios logo" width="48" height="48"><p><strong style="color:var(--ink)">Millwright</strong> by Overshot Studios<br>Free for Minecraft Bedrock. Works with Actions &amp; Stuff.</p></div>
+  <div class="links"><a href="https://www.curseforge.com/minecraft-bedrock/addons/millwright">Download on CurseForge</a><a href="https://www.curseforge.com/minecraft-bedrock/addons/millwright/comments">Questions and bug reports</a><a href="https://overshotstudios.github.io/">More from Overshot Studios</a></div>
+  <p style="width:100%">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</div></footer>
+
+<script>
+{
+  const ITEMS = {
+    logs: ['Lg', 'Any log', '#9b6b3d', '#fff'], planks: ['Pl', 'Any planks', '#e8b878'], iron_ingot: ['Fe', 'Iron ingot', '#d9dde3'],
+    iron_nugget: ['n', 'Iron nugget', '#a9b0ba'], iron_block: ['FB', 'Block of iron', '#c3c8cf'], copper_ingot: ['Cu', 'Copper ingot', '#e0875a'],
+    stick: ['St', 'Stick', '#b98d55'], stone: ['Sn', 'Stone', '#8c8f94', '#fff'], cobblestone: ['Cb', 'Cobblestone', '#76797e', '#fff'],
+    leather: ['Le', 'Leather', '#a4583a', '#fff'], wool: ['Wo', 'White wool', '#f4f4f4'], book: ['Bk', 'Book', '#7b4f2b', '#fff'],
+    chest: ['Ch', 'Chest', '#b07a3d', '#fff'], lever: ['Lv', 'Lever', '#9a9a9a'], glass_pane: ['Gl', 'Glass pane', '#cfe9f2'],
+    axle: ['Ax', 'Axle', '#7d5534', '#fff'], flume: ['Fl', 'Flume', '#c48a4e'], gear_small: ['g', 'Small gear', '#d8a868'],
+    cogwheel: ['Cw', 'Cogwheel', '#cf9b55'], belt: ['Bt', 'Belt', '#8a4a2e', '#fff'], pulley: ['Pu', 'Pulley', '#b98d55'], grain_chute: ['GC', 'Grain Chute', '#c48a4e'],
+    millstone: ['Ms', 'Millstone', '#9aa0a6'], sawmill: ['Sw', 'Sawmill', '#b98d55'], water_wheel: ['WW', 'Water Wheel', '#a87a45', '#fff'],
+    windmill: ['Wm', 'Windmill Sails', '#efe6d2'], gearbox: ['Gb', 'Gearbox', '#9b7244', '#fff']
+  };
+  const R = {
+    handbook: ['Millwright\'s Handbook', ['BG'], { B: 'book', G: 'gear_small' }, 1],
+    wrench: ['Wrench', [' I', 'I ', 'S '], { I: 'iron_ingot', S: 'stick' }, 1],
+    hand_crank: ['Hand Crank', ['  C', ' S ', 'PPP'], { C: 'copper_ingot', S: 'stick', P: 'planks' }, 1],
+    axle: ['Axles', ['L', 'N', 'L'], { L: 'logs', N: 'iron_nugget' }, 4],
+    millstone: ['Millstone', [' A ', 'SSS', 'PPP'], { A: 'axle', S: 'stone', P: 'planks' }, 1],
+    water_wheel: ['Water Wheel', ['PPP', 'PAP', 'PPP'], { P: 'planks', A: 'axle' }, 1],
+    great_water_wheel: ['Great Water Wheel', ['PIP', 'WAW', 'PIP'], { P: 'planks', I: 'iron_ingot', W: 'water_wheel', A: 'axle' }, 1],
+    windmill: ['Windmill Sails', ['SWS', 'WAW', 'SWS'], { S: 'stick', W: 'wool', A: 'axle' }, 1],
+    great_windmill: ['Great Windmill', ['WLW', 'LGL', 'WLW'], { W: 'windmill', L: 'logs', G: 'gearbox' }, 1],
+    sluice_gate: ['Sluice Gate', ['LIL', 'LPL', 'LPL'], { L: 'logs', I: 'iron_ingot', P: 'planks' }, 1],
+    flume: ['Flumes', ['P P', 'PPP'], { P: 'planks' }, 4],
+    chute: ['Flume Chute', ['F', 'N'], { F: 'flume', N: 'iron_nugget' }, 1],
+    timber_post: ['Timber Posts', ['L', 'L'], { L: 'logs' }, 4],
+    gearbox: ['Gearbox', ['NPN', 'PCP', 'NPN'], { N: 'iron_nugget', P: 'planks', C: 'cogwheel' }, 1],
+    cogwheel: ['Cogwheels', [' P ', 'PCP', ' P '], { P: 'planks', C: 'copper_ingot' }, 2],
+    gear_frame: ['Gear Frame', ['LNL', 'N N', 'LNL'], { L: 'logs', N: 'iron_nugget' }, 1],
+    gear_small: ['Small gears', [' P ', 'PSP', ' P '], { P: 'planks', S: 'stick' }, 2, 'A medium gear is a small gear ringed with 8 planks; a large gear is a medium one ringed the same way.'],
+    pulley: ['Pulleys', [' P ', 'PAP', ' P '], { P: 'planks', A: 'axle' }, 2],
+    pulley_small: ['Small Pulleys', ['PAP'], { P: 'planks', A: 'axle' }, 2],
+    belt: ['Belts', ['LLL'], { L: 'leather' }, 2],
+    clutch: ['Clutch', [' V ', 'AIA'], { V: 'lever', A: 'axle', I: 'iron_ingot' }, 1],
+    reversing_gear: ['Reversing Gear', [' G ', 'AGA'], { G: 'gear_small', A: 'axle' }, 1],
+    sawmill: ['Sawmill', [' I ', 'LAL', 'PPP'], { I: 'iron_ingot', L: 'logs', A: 'axle', P: 'planks' }, 1],
+    stamp_mill: ['Stamp Mill', ['III', 'LAL', 'CCC'], { I: 'iron_ingot', L: 'logs', A: 'axle', C: 'cobblestone' }, 1],
+    blower: ['Blower', ['PPP', 'AIP', 'PPP'], { P: 'planks', A: 'axle', I: 'iron_ingot' }, 1],
+    great_millstone: ['Great Millstone', ['ICI', 'SMS', 'LLL'], { I: 'iron_ingot', C: 'cogwheel', S: 'stone', M: 'millstone', L: 'logs' }, 1],
+    great_sawmill: ['Great Sawmill', ['IBI', 'LSL', 'LAL'], { I: 'iron_ingot', B: 'iron_block', L: 'logs', S: 'sawmill', A: 'axle' }, 1],
+    grain_chute: ['Grain Chutes', ['P P', 'P P', 'P P'], { P: 'planks' }, 4],
+    screw_conveyor: ['Screw Conveyors', ['PSP', 'PAP'], { P: 'planks', S: 'stick', A: 'axle' }, 2],
+    belt_conveyor: ['Belt Conveyors', ['BBB', 'LAL'], { B: 'belt', L: 'logs', A: 'axle' }, 4],
+    elevator_head: ['Elevator Head', ['PPP', 'IAI', 'PBP'], { P: 'planks', I: 'iron_ingot', A: 'axle', B: 'belt' }, 1],
+    elevator_leg: ['Elevator Legs', ['PBP', 'P P', 'PBP'], { P: 'planks', B: 'belt' }, 4],
+    elevator_boot: ['Elevator Boot', ['P P', 'PIP', 'PPP'], { P: 'planks', I: 'iron_ingot' }, 1],
+    sorting_gate: ['Sorting Gate', ['PCP', 'PIP'], { P: 'planks', C: 'grain_chute', I: 'iron_ingot' }, 1],
+    bulk_crate: ['Bulk Crate', ['PIP', 'PCP', 'PPP'], { P: 'planks', I: 'iron_ingot', C: 'chest' }, 1]
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  for (const el of document.querySelectorAll('.recipe[data-id]')) {
+    const r = R[el.dataset.id]; if (!r) continue;
+    const [name, rows, key, n, extra] = r;
+    const used = [];
+    const cells = [0, 1, 2].map(y => [0, 1, 2].map(x => (rows[y] || '')[x] || ' ')).flat().map(k => {
+      if (k === ' ') return '<i></i>';
+      const it = ITEMS[key[k]];
+      if (!used.includes(key[k])) used.push(key[k]);
+      return `<i style="background:${it[2]};color:${it[3] || '#1b1b1b'}" title="${esc(it[1])}">${esc(it[0])}</i>`;
+    }).join('');
+    el.innerHTML = `<div class="t">Crafting</div><div class="cg">${cells}</div><div class="out">Makes <b>${n} ${esc(name)}</b></div>` +
+      `<ul class="rk">${used.map(u => `<li><span style="background:${ITEMS[u][2]}"></span>${esc(ITEMS[u][0])}: ${esc(ITEMS[u][1])}</li>`).join('')}</ul>` +
+      (extra ? `<p class="note" style="margin:6px 0 0">${esc(extra)}</p>` : '');
+  }
+
+  const fill = (id, head, rows, numCols) => {
+    document.getElementById(id).innerHTML = rows.map(r => '<tr>' + r.map((c, i) => `<td data-l="${esc(head[i])}"${numCols.includes(i) ? ' class="n"' : ''}>${esc(c)}</td>`).join('') + '</tr>').join('');
+  };
+  fill('srcs', ['Source', 'Speed (RPM)', 'Strength', 'Needs'], [
+    ['Hand Crank', '16', '4', 'Click it; turns for a few seconds'],
+    ['Water Wheel, stream', 'up to 16', 'up to 16', 'Clear 3x3, water past its lower half'],
+    ['Water Wheel, overshot', '16', '24', 'A Flume Chute right above it'],
+    ['Great Water Wheel, stream', 'up to 8', 'up to 54', 'Clear 5x5, water past its lower half'],
+    ['Great Water Wheel, overshot', '8', '81', 'A Flume Chute right above it'],
+    ['Windmill Sails', '8; rain 12; storm 16', '8 to 24 by height; x1.5 rain; x2 storm', 'Clear circle 3 blocks out'],
+    ['Great Windmill', '5; rain 7; storm 10', '48 to 144 by height; x1.5 rain; x2 storm', 'Tower 6+ blocks, sail circle clear']
+  ], []);
+
+  const sizes = [['Small', 8], ['Medium', 16], ['Large', 24]];
+  const ratios = [];
+  for (const [a, ta] of sizes) for (const [b, tb] of sizes) if (a !== b) ratios.push([a, b, ta / tb]);
+  ratios.sort((x, y) => y[2] - x[2]);
+  const f = v => (Math.round(v * 100) / 100).toString();
+  fill('ratios', ['Driving gear', 'Driven gear', 'Speed', 'Strength'], ratios.map(([a, b, r]) => [a, b, f(r) + 'x', f(1 / r) + 'x']), [2, 3]);
+
+  fill('mach', ['Machine', 'Strength', 'Size', 'Power goes in', 'Makes'], [
+    ['Millstone', '4', '1x1, 2 tall', 'Bottom block, any side but the front', 'Flour, dyes, bone meal, sand, string and more'],
+    ['Sawmill', '6', '1x1, 2 tall', 'Bottom block, any side but the front', 'Planks and sticks'],
+    ['Stamp Mill', '6', '1x1, 2 tall', 'Bottom block; one way round only', 'Crushed ore (1.5x), gravel, sand'],
+    ['Blower', '3', '1 block', 'Shaft across its sides; one way round', 'Washed, smoked or smelted goods'],
+    ['Great Millstone', '16', '3x3, 2 tall', 'From above or below', 'As the Millstone, four times as much a turn'],
+    ['Great Sawmill', '20', '3 by 2, 2 tall', 'The blade\'s side, shaft or belt', 'As the Sawmill, four times as much a turn']
+  ], [1]);
+
+  fill('trouble', ['What you see', 'What it means', 'What to do'], [
+    ['No power', 'Nothing is driving this line.', 'Check the wheel or sails turn, and that every shaft reaches the next part.'],
+    ['Not enough strength', 'The line\'s sources can\'t turn its load.', 'Add a source, or gear down: slower is stronger.'],
+    ['Locked', 'Two gears are fighting each other.', 'Look for a loop in the shafts.'],
+    ['Ratios fighting', 'Two paths reach one shaft at different speeds.', 'Make both paths give the same ratio, or remove one.'],
+    ['Turning backwards', 'Stamp Mills, elevators and Blowers only work one way round.', 'Put a Reversing Gear in the line.'],
+    ['Smoking pulley', 'Its belt is slipping: not enough strength across it.', 'Add power on the driven side or ask less of it.'],
+    ['Smoking, grinding Gear Frame', 'It is over 48 RPM; the wooden teeth strip in seconds.', 'Gear it down at once, or use belts for speed.'],
+    ['Something in the way', 'A wheel or sail has no room to turn.', 'Clear its space. Windmills side by side need 7 blocks shaft to shaft.'],
+    ['Sluice Gate: open, but no water', 'The gate isn\'t touching water.', 'Move it to the water\'s edge.']
+  ], []);
+
+  const spokes = (cx, cy, r0, r1, rim, n) => {
+    let g = '';
+    for (let i = 0; i < n; i++) {
+      const a = i * 2 * Math.PI / n, c = Math.cos(a), s = Math.sin(a);
+      if (i % 2 === 0) g += `<path d="M${(cx + r0 * c).toFixed(1)} ${(cy + r0 * s).toFixed(1)}L${(cx + r1 * c).toFixed(1)} ${(cy + r1 * s).toFixed(1)}"/>`;
+      g += `<path d="M${(cx + r1 * c).toFixed(1)} ${(cy + r1 * s).toFixed(1)}L${(cx + rim * c).toFixed(1)} ${(cy + rim * s).toFixed(1)}" stroke="var(--wood)"/>`;
+    }
+    return g;
+  };
+  for (const g of document.querySelectorAll('.wheelspokes')) g.innerHTML = spokes(800, 380, 14, 84, 98, 16);
+  for (const g of document.querySelectorAll('.smallspokes')) g.innerHTML = spokes(540, 220, 14, 78, 92, 16);
+  for (const g of document.querySelectorAll('.sails')) {
+    let s = '';
+    for (let i = 0; i < 4; i++) {
+      const a = i * Math.PI / 2 + 0.3, c = Math.cos(a), si = Math.sin(a);
+      const p = (d, w) => `${(930 + d * c - w * si).toFixed(1)} ${(150 + d * si + w * c).toFixed(1)}`;
+      s += `<path d="M${p(12, 0)}L${p(120, 0)}"/><path class="wd" d="M${p(30, 0)}L${p(30, 26)}L${p(118, 26)}L${p(118, 0)}Z"/>`;
+    }
+    g.innerHTML = s;
+  }
+  const gear = (cx, cy, r, teeth) => {
+    let d = '';
+    for (let i = 0; i < teeth; i++) { const a = i * 2 * Math.PI / teeth; d += `M${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}L${(cx + (r + 8) * Math.cos(a)).toFixed(1)} ${(cy + (r + 8) * Math.sin(a)).toFixed(1)}`; }
+    return `<circle cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx}" cy="${cy}" r="5"/><path d="${d}"/>`;
+  };
+  for (const g of document.querySelectorAll('.gearL')) g.innerHTML = gear(470, 95, 34, 18);
+  for (const g of document.querySelectorAll('.gearS')) g.innerHTML = gear(518, 95, 10, 6);
+
+  const wp = document.getElementById('waterplate');
+  wp.innerHTML = document.getElementById('runplate').innerHTML.replace('id="run"', 'id="run2"').replace('id="run-t"', 'id="run2-t"').replace('aria-labelledby="run-t"', 'aria-labelledby="run2-t"').replace('Plate 1', 'Plate 5');
+  wp.querySelector('figcaption span').textContent = 'The water leaves the pond at the Sluice Gate, runs along the Flumes, drops from the Flume Chute over the wheel, runs down its side and leaves along the tail race.';
+
+  const views = [...document.querySelectorAll('.view')].map(v => v.id);
+  const show = () => {
+    const h = location.hash.slice(1);
+    const v = views.includes(h) ? h : 'home';
+    for (const m of document.querySelectorAll('.view')) m.hidden = m.id !== v;
+    for (const a of document.querySelectorAll('.nav a[data-v]')) a.toggleAttribute('aria-current', a.dataset.v === v);
+    document.title = v === 'home' ? 'Millwright Field Guide' : document.querySelector('#' + v + ' h1').textContent + ' · Millwright';
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overshot Studios</title>
+<meta name="description" content="Overshot Studios makes free add-ons for Minecraft Bedrock: Millwright, Koi Pond, Armory, Clear Frames, Field Guide, Poser Stand, Disc Changer, Hide My Armor and Pet Bowl.">
+<link rel="icon" href="img/studio.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a small studio's front door: plain, friendly, proud of the work
+   IDEA the studio logo's floating island at dusk: deep night-blue sky, warm gold rim light, grass green
+   COLOUR sky #13233d, panel #1b3152, ink #f3f1ea, soft #b8c2d3, gold #f0b955, grass #7cc35a
+   TYPE Zilla Slab headings (shared with the Millwright guide) + Atkinson Hyperlegible
+   LAYOUT laptop: logo and name, a line, then a grid of add-on cards (Millwright first and wide); phone: one column */
+:root{color-scheme:dark;--sky:#13233d;--panel:#1b3152;--ink:#f3f1ea;--soft:#b8c2d3;--gold:#f0b955;--line:rgba(243,241,234,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#24406b,var(--sky) 70%) fixed,var(--sky);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--gold)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:56px 0 28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+header img{width:112px;height:112px;border-radius:50%;box-shadow:0 0 0 3px var(--gold)}
+header h1{font-size:clamp(40px,6vw,60px)}
+header p{margin:6px 0 0;color:var(--soft);max-width:60ch;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:12px 0 48px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;align-content:start}
+.card img{width:72px;height:72px;border-radius:12px;grid-row:span 2}
+.card h2{font-size:24px;align-self:end}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+.card .links{grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.card .links a{text-decoration:none;font-weight:700}
+.card .links a:hover{text-decoration:underline}
+.card.lead{grid-column:span 2;border-color:var(--gold)}
+@media(max-width:600px){.card.lead{grid-column:auto}}
+.card.lead .tag{display:inline-block;font-size:13px;color:var(--sky);background:var(--gold);border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:middle;font-family:"Atkinson Hyperlegible",sans-serif;font-weight:700}
+footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--soft);font-size:14px}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="img/studio.png" alt="Overshot Studios logo: a floating grassy island with a waterfall" width="112" height="112">
+  <div>
+    <h1>Overshot Studios</h1>
+    <p>Free add-ons for Minecraft Bedrock. Every one works beside Actions &amp; Stuff, keeps Vibrant Visuals on and carries over into your existing worlds.</p>
+  </div>
+</header>
+
+<main class="grid" id="grid"></main>
+</div>
+<footer><div class="wrap">
+  <p>Questions and bug reports: the comments on each add-on's CurseForge page.</p>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</div></footer>
+<script>
+{
+  const CF = 'https://www.curseforge.com/minecraft-bedrock/addons/';
+  const MODS = [
+    ['millwright', 'Millwright', 'Real mill machinery that turns: water wheels, windmills, gears and belts, and the mills, saws and conveyors they drive. Carry water to your wheel along flumes.', 'millwright/', true],
+    ['koi-pond', 'Koi Pond', 'Real koi for your ponds: eight varieties that school, beg for food, forage and rest like the real fish.'],
+    ['armory', 'Armory', 'Racks, stands and display cases for your weapons and tools, in every wood and four metals.', null, false, 'weapon-racks'],
+    ['clear-frames', 'Clear Frames', 'Item frames whose border you can hide, so only the item shows. Glowing version included.'],
+    ['field-guide', 'Field Guide', 'A recipe book in your pocket: look up what any vanilla item is made from and what it\'s used in.'],
+    ['poser-stand', 'Poser Stand', 'An armor stand you pose limb by limb from a menu, with presets, small size and copy and paste.'],
+    ['disc-changer', 'Disc Changer', 'Loop a disc or play a whole chest of them: repeat, play-all and shuffle for the vanilla jukebox.'],
+    ['hide-my-armor', 'Hide My Armor', 'Wear your armor without showing it: hide your helmet, chestplate, leggings or boots, one by one.'],
+    ['pet-bowl', 'Pet Bowl', 'Give your dogs and cats a home: send them to a bowl to roam there, and call them back when you want.']
+  ];
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  document.getElementById('grid').innerHTML = MODS.map(([slug, name, text, guide, lead, img]) => `
+    <article class="card${lead ? ' lead' : ''}">
+      <img src="img/${img || slug}.webp" alt="" width="72" height="72" loading="lazy">
+      <h2>${esc(name)}${lead ? '<span class="tag">Field guide</span>' : ''}</h2>
+      <p>${esc(text)}</p>
+      <div class="links">${guide ? `<a href="${guide}">Read the guide</a>` : ''}<a href="${CF}${slug}">Download on CurseForge</a></div>
+    </article>`).join('');
+}
+</script>
+</body>
+</html>
