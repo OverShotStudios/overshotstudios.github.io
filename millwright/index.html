@@ -198,7 +198,7 @@ h2.mid{font-size:32px;margin-top:30px}
     <a class="card" href="#moving-water"><h3>Moving water</h3><p>You don't have to build beside a river. Carry water from a sluice gate to your wheel, any distance, along flumes.</p><div class="parts">Sluice Gate, Flume, Flume Chute, tail race</div></a>
     <a class="card" href="#moving-power"><h3>Shafts, gears and belts</h3><p>Carry power along axles, turn corners with a Gearbox, trade speed for strength with Gear Frames or pulleys.</p><div class="parts">Axle, Gearbox, Cogwheel, Gear Frame, Pulleys, Belt, Clutch</div></a>
     <a class="card" href="#machines"><h3>Machines</h3><p>What each machine needs and what it makes, from the starter Millstone to the Great Sawmill.</p><div class="parts">Millstone, Sawmill, Stamp Mill, Blower, Great machines</div></a>
-    <a class="card" href="#moving-goods"><h3>Moving goods</h3><p>Spouts, screws, belts and elevators carry grain from machine to machine, the way the first automatic mills did.</p><div class="parts">Grain Chute, conveyors, elevator, Sorting Gate, Bulk Crate</div></a>
+    <a class="card" href="#moving-goods"><h3>Moving goods</h3><p>Spouts, screws, belts and elevators carry grain from machine to machine, the way the first automatic mills did.</p><div class="parts">Grain Chute, conveyors, elevator, Sorting Gate, Bulk Crate, Storehouse Rack</div></a>
   </div>
 </div></section>
 
@@ -556,9 +556,14 @@ h2.mid{font-size:32px;margin-top:30px}
     <div class="part"><div><h2>Bulk Crate</h2>
       <p>A granary bin for one kind of bulk goods, 2048 to each crate. Set crates side by side or stack them and they join into one bin; the barred slot shows how full it is. Spouts above pour into it as a stream you can watch. The Wrench opens the slide gate at the foot of a bottom crate to let the goods out.</p></div>
       <div class="side"><div class="recipe" data-id="bulk_crate"></div></div></div>
+    <div class="part"><div><h2>Storehouse Rack</h2>
+      <p>Timber shelving for the store room. Set racks side by side or stack them and they join into one store, 2048 goods to each rack, of as many kinds as you like: anything that stacks, as it comes (tools and named items keep to a chest). Its shelves fill with sacks, casks and boxes as it fills.</p>
+      <p>Fill it from the goods line or a chest above, or click it holding goods (sneak-click puts on every stack of that kind you carry). Click it empty-handed to take a stack of any kind. The Wrench picks a kind for the hatch in a bottom rack, which lets it out into whatever stands below.</p></div>
+      <div class="side"><div class="recipe" data-id="storehouse_rack"></div></div></div>
     <div class="figs">
       <figure><img src="img/grain_elevator.webp" alt="In-game render: grain elevator boot, legs and head" width="900" height="356" loading="lazy"><figcaption>The grain elevator: boot, legs and head.</figcaption></figure>
       <figure><img src="img/sorting_gate.webp" alt="In-game render: sorting gates in a chute column" width="900" height="409" loading="lazy"><figcaption>Sorting Gates in the spouting.</figcaption></figure>
+      <figure><img src="img/storehouse_rack.webp" alt="In-game render: six Storehouse Racks joined into one store, and one rack on its own" width="900" height="410" loading="lazy"><figcaption>A store of six Storehouse Racks, fed by a chute above and letting one kind out below.</figcaption></figure>
     </div>
   </div>
   <aside class="facts"><h2>Good to know</h2><dl>
@@ -648,7 +653,8 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
     elevator_leg: ['Elevator Legs', ['PBP', 'P P', 'PBP'], { P: 'planks', B: 'belt' }, 4],
     elevator_boot: ['Elevator Boot', ['P P', 'PIP', 'PPP'], { P: 'planks', I: 'iron_ingot' }, 1],
     sorting_gate: ['Sorting Gate', ['PCP', 'PIP'], { P: 'planks', C: 'grain_chute', I: 'iron_ingot' }, 1],
-    bulk_crate: ['Bulk Crate', ['PIP', 'PCP', 'PPP'], { P: 'planks', I: 'iron_ingot', C: 'chest' }, 1]
+    bulk_crate: ['Bulk Crate', ['PIP', 'PCP', 'PPP'], { P: 'planks', I: 'iron_ingot', C: 'chest' }, 1],
+    storehouse_rack: ['Storehouse Rack', ['SPS', 'PCP', 'SPS'], { S: 'stick', P: 'planks', C: 'chest' }, 1]
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   for (const el of document.querySelectorAll('.recipe[data-id]')) {
